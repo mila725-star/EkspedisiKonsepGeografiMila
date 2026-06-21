@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekspedisi Geografi — 10 Konsep dalam Satu Misi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ocean: #0B1F3A;
+  --ocean-mid: #132D52;
+  --forest: #1A6B4A;
+  --forest-light: #2A8A5E;
+  --gold: #C8A84B;
+  --gold-light: #E2C46E;
+  --ivory: #F5F0E8;
+  --ivory-dim: #DDD6C8;
+  --sand: #E8DFC8;
+  --text-dark: #0B1F3A;
+  --text-mid: #2C4A6E;
+  --white: #FFFFFF;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--ivory);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: var(--ocean);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+/* Topographic SVG background */
+.topo-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+}
+
+/* Animated contour rings */
+.contour-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  animation: expand 6s ease-out infinite;
+  opacity: 0;
+}
+.contour-ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
+.contour-ring:nth-child(2) { width: 350px; height: 350px; animation-delay: 1s; }
+.contour-ring:nth-child(3) { width: 500px; height: 500px; animation-delay: 2s; }
+.contour-ring:nth-child(4) { width: 680px; height: 680px; animation-delay: 3s; }
+.contour-ring:nth-child(5) { width: 860px; height: 860px; animation-delay: 4s; }
+.contour-ring:nth-child(6) { width: 1060px; height: 1060px; animation-delay: 5s; }
+
+@keyframes expand {
+  0% { opacity: 0.5; transform: scale(0.85); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+/* Compass rose */
+.compass {
+  position: absolute;
+  top: 2rem; right: 2.5rem;
+  width: 80px; height: 80px;
+  opacity: 0.5;
+  animation: spin-slow 30s linear infinite;
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  position: relative;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  position: relative;
+  max-width: 820px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-subtitle {
+  margin-top: 1.5rem;
+  font-size: 1.05rem;
+  color: var(--ivory-dim);
+  max-width: 560px;
+  line-height: 1.7;
+  position: relative;
+  font-weight: 300;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+  position: relative;
+}
+
+.meta-item {
+  text-align: center;
+}
+.meta-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.meta-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--ivory-dim);
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-family: 'Space Mono', monospace;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2.5rem;
+  padding: 0.85rem 2rem;
+  background: var(--gold);
+  color: var(--ocean);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 2px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  position: relative;
+  transition: background 0.2s, transform 0.15s;
+}
+.hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--ivory-dim);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase;
+  opacity: 0.6;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+.scroll-hint svg { width: 18px; opacity: 0.7; }
+
+/* ── SECTION COMMON ── */
+section { padding: 5rem 1.5rem; }
+
+.section-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--ocean);
+  line-height: 1.2;
+  max-width: 600px;
+}
+
+.section-desc {
+  margin-top: 1rem;
+  font-size: 0.97rem;
+  color: var(--text-mid);
+  max-width: 580px;
+  line-height: 1.8;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  width: 48px;
+  height: 3px;
+  background: var(--gold);
+  margin: 1.5rem 0;
+}
+
+/* ── SYNOPSIS STRIP ── */
+.synopsis {
+  background: var(--ocean);
+  padding: 3.5rem 1.5rem;
+}
+.synopsis-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2px;
+}
+.syn-item {
+  padding: 1.8rem 2rem;
+  background: var(--ocean-mid);
+  border-left: 3px solid transparent;
+  transition: border-color 0.2s;
+}
+.syn-item:hover { border-left-color: var(--gold); }
+.syn-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+.syn-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+.syn-text {
+  font-size: 0.82rem;
+  color: var(--ivory-dim);
+  line-height: 1.6;
+}
+
+/* ── FASE TABS ── */
+.fase-section { background: var(--ivory); }
+
+.tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-bottom: 2px solid var(--sand);
+  margin-bottom: 2.5rem;
+  margin-top: 2rem;
+}
+
+.tab-btn {
+  padding: 0.85rem 1.3rem;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text-mid);
+  text-transform: uppercase;
+  transition: color 0.15s, border-color 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.tab-btn:hover { color: var(--forest); }
+.tab-btn.active {
+  color: var(--forest);
+  border-bottom-color: var(--gold);
+  font-weight: 700;
+}
+.tab-num {
+  font-size: 0.6rem;
+  opacity: 0.5;
+  display: block;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+.fase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3rem;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .fase-grid { grid-template-columns: 1fr; }
+}
+
+.fase-left {}
+
+.fase-phase-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ocean);
+  color: var(--gold);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  padding: 5px 12px;
+  letter-spacing: 0.12em;
+  margin-bottom: 1rem;
+}
+
+.fase-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--ocean);
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+.fase-dur {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--forest);
+  letter-spacing: 0.1em;
+  margin-bottom: 1.2rem;
+}
+
+.fase-intro {
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.konsep-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+}
+.chip {
+  padding: 4px 12px;
+  border: 1px solid var(--gold);
+  color: var(--ocean);
+  font-size: 0.75rem;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.06em;
+  background: transparent;
+}
+
+.fase-visual {
+  background: var(--ocean);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.fase-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 18px,
+    rgba(200,168,75,0.04) 18px,
+    rgba(200,168,75,0.04) 19px
+  );
+}
+
+.step-list {
+  list-style: none;
+  position: relative;
+}
+
+.step-item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.step-item:last-child { margin-bottom: 0; }
+
+.step-line {
+  position: absolute;
+  left: 18px;
+  top: 38px;
+  bottom: -1.5rem;
+  width: 1px;
+  background: rgba(200,168,75,0.25);
+}
+.step-item:last-child .step-line { display: none; }
+
+.step-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(200,168,75,0.1);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.step-body { flex: 1; }
+.step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.step-desc {
+  font-size: 0.83rem;
+  color: var(--ivory-dim);
+  line-height: 1.7;
+}
+
+/* Fase map mini */
+.mini-map {
+  margin-top: 1.5rem;
+  border-top: 1px solid rgba(200,168,75,0.2);
+  padding-top: 1.5rem;
+}
+.mini-map-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.mini-map-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.mm-dot {
+  height: 4px;
+  border-radius: 1px;
+  background: rgba(200,168,75,0.25);
+  transition: background 0.2s;
+}
+.mm-dot.on { background: var(--gold); }
+
+/* ── KONSEP MAP ── */
+.konsep-section { background: var(--ocean); }
+.konsep-section .section-title { color: var(--white); }
+.konsep-section .section-desc { color: var(--ivory-dim); }
+.konsep-section .section-eyebrow { color: var(--gold); }
+.konsep-section .divider { background: var(--gold); }
+
+.konsep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5px;
+  margin-top: 2.5rem;
+}
+
+.konsep-card {
+  background: var(--ocean-mid);
+  padding: 1.5rem 1.3rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s;
+  cursor: default;
+}
+.konsep-card:hover { background: #1A3558; }
+
+.konsep-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 2px;
+  background: var(--gold);
+  width: 0;
+  transition: width 0.3s;
+}
+.konsep-card:hover::after { width: 100%; }
+
+.konsep-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  color: rgba(200,168,75,0.5);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.konsep-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.konsep-en {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.6rem;
+}
+.konsep-desc {
+  font-size: 0.8rem;
+  color: var(--ivory-dim);
+  line-height: 1.6;
+}
+.konsep-fase {
+  margin-top: 0.75rem;
+  display: inline-block;
+  font-size: 0.65rem;
+  font-family: 'Space Mono', monospace;
+  padding: 2px 8px;
+  background: rgba(200,168,75,0.15);
+  color: var(--gold);
+  letter-spacing: 0.06em;
+}
+
+/* ── TIMELINE STRIP ── */
+.timeline-section { background: var(--sand); padding: 4rem 1.5rem; }
+.timeline {
+  display: flex;
+  gap: 0;
+  margin-top: 2.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+.tl-item {
+  flex: 1;
+  min-width: 130px;
+  padding: 1.2rem 1rem 1.2rem 0;
+  border-left: 2px solid var(--ocean);
+  position: relative;
+}
+.tl-dot {
+  position: absolute;
+  left: -6px;
+  top: 1.2rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--sand);
+}
+.tl-time {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--forest);
+  letter-spacing: 0.1em;
+  padding-left: 0.75rem;
+  margin-bottom: 4px;
+}
+.tl-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ocean);
+  padding-left: 0.75rem;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+.tl-sub {
+  font-size: 0.73rem;
+  color: var(--text-mid);
+  padding-left: 0.75rem;
+  line-height: 1.5;
+}
+
+/* ── TIPS SECTION ── */
+.tips-section { background: var(--ivory); }
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.tip-card {
+  padding: 1.5rem;
+  border: 1px solid var(--sand);
+  border-top: 3px solid var(--forest);
+  background: var(--white);
+}
+.tip-icon { font-size: 1.4rem; margin-bottom: 0.75rem; display: block; }
+.tip-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ocean);
+  margin-bottom: 0.4rem;
+}
+.tip-desc { font-size: 0.83rem; color: var(--text-mid); line-height: 1.7; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ocean);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+.footer-compass {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+.footer-sub {
+  font-size: 0.8rem;
+  color: var(--ivory-dim);
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.12em;
+}
+.footer-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 1rem auto;
+  opacity: 0.4;
+}
+.footer-note { font-size: 0.75rem; color: rgba(245,240,232,0.35); }
+
+/* ── PRINT-READY notice ── */
+@media print {
+  .hero { page-break-after: always; }
+  .tab-panel { display: block !important; }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .contour-ring, .compass, .scroll-hint { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+
+  <!-- Contour rings -->
+  <div class="contour-ring"></div>
+  <div class="contour-ring"></div>
+  <div class="contour-ring"></div>
+  <div class="contour-ring"></div>
+  <div class="contour-ring"></div>
+  <div class="contour-ring"></div>
+
+  <!-- Topographic pattern -->
+  <svg class="topo-bg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#C8A84B" stroke-width="0.8">
+      <ellipse cx="400" cy="300" rx="380" ry="260"/>
+      <ellipse cx="400" cy="300" rx="330" ry="220"/>
+      <ellipse cx="400" cy="300" rx="280" ry="185"/>
+      <ellipse cx="400" cy="300" rx="230" ry="150"/>
+      <ellipse cx="400" cy="300" rx="180" ry="115"/>
+      <ellipse cx="400" cy="300" rx="130" ry="82"/>
+      <ellipse cx="400" cy="300" rx="82" ry="52"/>
+      <ellipse cx="150" cy="100" rx="140" ry="90"/>
+      <ellipse cx="150" cy="100" rx="100" ry="60"/>
+      <ellipse cx="150" cy="100" rx="62" ry="35"/>
+      <ellipse cx="660" cy="470" rx="160" ry="110"/>
+      <ellipse cx="660" cy="470" rx="115" ry="75"/>
+      <ellipse cx="660" cy="470" rx="70" ry="44"/>
+      <ellipse cx="680" cy="80" rx="120" ry="70"/>
+      <ellipse cx="680" cy="80" rx="80" ry="46"/>
+      <ellipse cx="100" cy="490" rx="110" ry="72"/>
+      <ellipse cx="100" cy="490" rx="72" ry="46"/>
+    </g>
+  </svg>
+
+  <!-- Compass rose SVG -->
+  <svg class="compass" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="48" stroke="#C8A84B" stroke-width="0.6"/>
+    <circle cx="50" cy="50" r="38" stroke="#C8A84B" stroke-width="0.4" stroke-dasharray="3 5"/>
+    <polygon points="50,4 54,50 50,46 46,50" fill="#C8A84B"/>
+    <polygon points="50,96 54,50 50,54 46,50" fill="#C8A84B" opacity="0.5"/>
+    <polygon points="4,50 50,46 54,50 50,54" fill="#C8A84B" opacity="0.5"/>
+    <polygon points="96,50 50,54 46,50 50,46" fill="#C8A84B" opacity="0.5"/>
+    <text x="50" y="18" text-anchor="middle" fill="#C8A84B" font-family="'Space Mono'" font-size="9" font-weight="700">U</text>
+    <circle cx="50" cy="50" r="4" fill="#C8A84B"/>
+    <circle cx="50" cy="50" r="2" fill="#0B1F3A"/>
+  </svg>
+
+  <div class="hero-eyebrow">Pembelajaran Geografi Terpadu &nbsp;·&nbsp; SMA/MA</div>
+
+  <h1 class="hero-title">
+    Ekspedisi<br><em>Geografi</em>
+  </h1>
+
+  <p class="hero-subtitle">
+    Satu kegiatan pembelajaran interaktif yang mengintegrasikan 
+    seluruh 10 konsep dasar geografi dalam sebuah misi ekspedisi wilayah.
+  </p>
+
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="meta-num">10</div>
+      <div class="meta-label">Konsep</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-num">7</div>
+      <div class="meta-label">Fase</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-num">85'</div>
+      <div class="meta-label">Durasi</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-num">PBL</div>
+      <div class="meta-label">Metode</div>
+    </div>
+  </div>
+
+  <a href="#misi" class="hero-cta">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    Mulai Ekspedisi
+  </a>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Gulir ke bawah
+  </div>
+</section>
+
+<!-- ═══ SYNOPSIS ═══ -->
+<div class="synopsis" id="misi">
+  <div class="synopsis-inner">
+    <div class="syn-item">
+      <span class="syn-icon">🧭</span>
+      <div class="syn-title">Skenario Nyata</div>
+      <div class="syn-text">Siswa berperan sebagai tim ahli geografi yang menganalisis wilayah sungguhan atau imajiner.</div>
+    </div>
+    <div class="syn-item">
+      <span class="syn-icon">🗺️</span>
+      <div class="syn-title">Berbasis Peta</div>
+      <div class="syn-text">Seluruh analisis menggunakan peta, data spasial, dan observasi visual sebagai alat utama.</div>
+    </div>
+    <div class="syn-item">
+      <span class="syn-icon">👥</span>
+      <div class="syn-title">Kolaboratif</div>
+      <div class="syn-text">Kerja kelompok dengan pembagian peran: Kartografer, Analis, Reporter, Dokumentator.</div>
+    </div>
+    <div class="syn-item">
+      <span class="syn-icon">🏆</span>
+      <div class="syn-title">Presentasi Galeri</div>
+      <div class="syn-text">Hasil ekspedisi dipamerkan dalam gallery walk yang interaktif di akhir kegiatan.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FASE INTERAKTIF ═══ -->
+<section class="fase-section" id="fase">
+  <div class="container">
+    <div class="section-eyebrow">Alur Kegiatan</div>
+    <h2 class="section-title">Tujuh Fase Ekspedisi</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Setiap fase dirancang agar mengalir secara alami, dengan 10 konsep geografi muncul secara kontekstual—bukan dihafal, melainkan dialami.</p>
+
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" onclick="switchTab(0)" id="tab0" role="tab" aria-selected="true">
+        <span class="tab-num">01</span>Briefing
+      </button>
+      <button class="tab-btn" onclick="switchTab(1)" id="tab1" role="tab">
+        <span class="tab-num">02</span>Lokasi
+      </button>
+      <button class="tab-btn" onclick="switchTab(2)" id="tab2" role="tab">
+        <span class="tab-num">03</span>Pola
+      </button>
+      <button class="tab-btn" onclick="switchTab(3)" id="tab3" role="tab">
+        <span class="tab-num">04</span>Nilai
+      </button>
+      <button class="tab-btn" onclick="switchTab(4)" id="tab4" role="tab">
+        <span class="tab-num">05</span>Interaksi
+      </button>
+      <button class="tab-btn" onclick="switchTab(5)" id="tab5" role="tab">
+        <span class="tab-num">06</span>Galeri
+      </button>
+      <button class="tab-btn" onclick="switchTab(6)" id="tab6" role="tab">
+        <span class="tab-num">07</span>Refleksi
+      </button>
+    </nav>
+
+    <!-- PANEL 0 -->
+    <div class="tab-panel active" id="panel0">
+      <div class="fase-grid">
+        <div class="fase-left">
+          <div class="fase-phase-badge">Fase 01</div>
+          <h3 class="fase-title">Briefing Misi</h3>
+          <div class="fase-dur">⏱ 10 menit</div>
+          <p class="fase-intro">Guru membuka ekspedisi dengan narasi sinematik: <em>"Kalian adalah tim ahli geografi yang ditugaskan meneliti wilayah yang belum pernah dipetakan secara sosial-ekonomi!"</em> Atmosfer petualangan dibangun sejak awal.</p>
+          <div class="konsep-chips"><span style="font-size:0.82rem;color:var(--text-mid)">Belum ada konsep spesifik—fase ini membangun konteks.</span></div>
+        </div>
+        <div class="fase-visual">
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">A</div>
+              <div class="step-body">
+                <div class="step-title">Pengumuman Misi</div>
+                <div class="step-desc">Guru memperkenalkan skenario: setiap kelompok mendapat satu "wilayah" (kabupaten/kecamatan nyata atau wilayah imajiner) yang harus dianalisis dari 10 sudut pandang geografi.</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">B</div>
+              <div class="step-body">
+                <div class="step-title">Pembentukan Tim Ekspedisi</div>
+                <div class="step-desc">Kelompok 4–5 orang dengan peran khusus: <strong style="color:var(--gold)">Kartografer</strong> (peta), <strong style="color:var(--gold)">Analis Fisik</strong> (bentang alam), <strong style="color:var(--gold)">Analis Sosial</strong> (manusia), <strong style="color:var(--gold)">Reporter</strong> (presentasi), <strong style="color:var(--gold)">Dokumentator</strong> (pencatatan).</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-dot">C</div>
+              <div class="step-body">
+                <div class="step-title">Paket Data Wilayah</div>
+                <div class="step-desc">Tiap kelompok menerima amplop "paket ekspedisi": peta topografi, foto udara, data penduduk, dan kartu fakta wilayah yang disiapkan guru.</div>
+              </div>
+            </li>
+          </ul>
+          <div class="mini-map">
+            <div class="mini-map-title">Progres ekspedisi</div>
+            <div class="mini-map-grid">
+              <div class="mm-dot on"></div>
+              <div class="mm-dot"></div><div class="mm-dot"></div><div class="mm-dot"></div>
+              <div class="mm-dot"></div><div class="mm-dot"></div><div class="mm-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 1 -->
+    <div class="tab-panel" id="panel1">
+      <div class="fase-grid">
+        <div class="fase-left">
+          <div class="fase-phase-badge">Fase 02</div>
+          <h3 class="fase-title">Analisis Lokasi & Jarak</h3>
+          <div class="fase-dur">⏱ 15 menit</div>
+          <p class="fase-intro">Tim memetakan posisi wilayah, mengukur jarak ke fasilitas vital, dan mengevaluasi tingkat keterjangkauannya. Tiga konsep muncul sekaligus dalam satu analisis spasial.</p>
+          <div class="konsep-chips">
+            <span class="chip">Lokasi</span>
+            <span class="chip">Jarak</span>
+            <span class="chip">Keterjangkauan</span>
+          </div>
+        </div>
+        <div class="fase-visual">
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">A</div>
+              <div class="step-body">
+                <div class="step-title">Tentukan Lokasi Absolut & Relatif</div>
+                <div class="step-desc">Kartografer menentukan koordinat lintang-bujur (lokasi absolut) dan mendeskripsikan posisi relatif terhadap kota, sungai, atau wilayah yang dikenal siswa.</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">B</div>
+              <div class="step-body">
+                <div class="step-title">Ukur Jarak ke Fasilitas Vital</div>
+                <div class="step-desc">Kelompok mengukur jarak dari wilayah ke rumah sakit, sekolah, dan pasar terdekat menggunakan skala peta. Isi tabel: jarak garis lurus vs jarak tempuh.</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-dot">C</div>
+              <div class="step-body">
+                <div class="step-title">Evaluasi Keterjangkauan</div>
+                <div class="step-desc">Analis Sosial mengidentifikasi hambatan: kondisi jalan, moda transportasi, musim/cuaca, biaya. Beri skor keterjangkauan 1–5 dan jelaskan alasannya.</div>
+              </div>
+            </li>
+          </ul>
+          <div class="mini-map">
+            <div class="mini-map-title">Progres ekspedisi</div>
+            <div class="mini-map-grid">
+              <div class="mm-dot on"></div><div class="mm-dot on"></div>
+              <div class="mm-dot"></div><div class="mm-dot"></div>
+              <div class="mm-dot"></div><div class="mm-dot"></div><div class="mm-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 2 -->
+    <div class="tab-panel" id="panel2">
+      <div class="fase-grid">
+        <div class="fase-left">
+          <div class="fase-phase-badge">Fase 03</div>
+          <h3 class="fase-title">Pemetaan Pola & Morfologi</h3>
+          <div class="fase-dur">⏱ 15 menit</div>
+          <p class="fase-intro">Tim menggambar sketsa wilayah, menganalisis bentuk permukiman dan topografi, lalu menghubungkan keduanya. Siswa "melihat" geografi dengan mata seorang kartografer.</p>
+          <div class="konsep-chips">
+            <span class="chip">Pola</span>
+            <span class="chip">Morfologi</span>
+          </div>
+        </div>
+        <div class="fase-visual">
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">A</div>
+              <div class="step-body">
+                <div class="step-title">Sketsa Pola Permukiman</div>
+                <div class="step-desc">Kartografer menggambar tata letak permukiman: apakah pola <strong style="color:var(--gold)">linier</strong> (mengikuti jalan/sungai), <strong style="color:var(--gold)">memusat</strong> (mengelompok), atau <strong style="color:var(--gold)">tersebar</strong>? Beri legenda.</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">B</div>
+              <div class="step-body">
+                <div class="step-title">Deskripsi Morfologi Wilayah</div>
+                <div class="step-desc">Analis Fisik mendeskripsikan bentang alam dari peta kontur: datar, berbukit, bergunung, atau pesisir? Gambar profil topografi sederhana (potongan melintang).</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-dot">C</div>
+              <div class="step-body">
+                <div class="step-title">Hubungkan Pola ↔ Morfologi</div>
+                <div class="step-desc">Diskusi kelompok: apakah pola permukiman terbentuk karena morfologinya? Misal: permukiman mengikuti lembah sungai atau menghindari lereng curam.</div>
+              </div>
+            </li>
+          </ul>
+          <div class="mini-map">
+            <div class="mini-map-title">Progres ekspedisi</div>
+            <div class="mini-map-grid">
+              <div class="mm-dot on"></div><div class="mm-dot on"></div><div class="mm-dot on"></div>
+              <div class="mm-dot"></div><div class="mm-dot"></div><div class="mm-dot"></div><div class="mm-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 3 -->
+    <div class="tab-panel" id="panel3">
+      <div class="fase-grid">
+        <div class="fase-left">
+          <div class="fase-phase-badge">Fase 04</div>
+          <h3 class="fase-title">Nilai Kegunaan & Aglomerasi</h3>
+          <div class="fase-dur">⏱ 15 menit</div>
+          <p class="fase-intro">Tim mengidentifikasi potensi wilayah dan menjelaskan mengapa kegiatan manusia mengelompok di titik-titik tertentu. Dari peta, siswa belajar membaca logika ekonomi spasial.</p>
+          <div class="konsep-chips">
+            <span class="chip">Nilai Kegunaan</span>
+            <span class="chip">Aglomerasi</span>
+          </div>
+        </div>
+        <div class="fase-visual">
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">A</div>
+              <div class="step-body">
+                <div class="step-title">Peta Potensi Wilayah</div>
+                <div class="step-desc">Analis Sosial membuat daftar sumber daya dan potensi (pertanian, perikanan, pariwisata, industri). Tentukan nilai kegunaan utama wilayah dan sektor yang paling menjanjikan.</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">B</div>
+              <div class="step-body">
+                <div class="step-title">Identifikasi Zona Aglomerasi</div>
+                <div class="step-desc">Tandai di peta: di mana kegiatan ekonomi mengelompok? Kawasan pasar, industri, pertanian intensif, atau wisata? Beri simbol berbeda tiap zona.</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-dot">C</div>
+              <div class="step-body">
+                <div class="step-title">Analisis Faktor Pengelompokan</div>
+                <div class="step-desc">Mengapa aktivitas berkumpul di sana? Diskusikan faktor: akses jalan, bahan baku, tenaga kerja murah, kedekatan pasar, atau kebijakan pemerintah.</div>
+              </div>
+            </li>
+          </ul>
+          <div class="mini-map">
+            <div class="mini-map-title">Progres ekspedisi</div>
+            <div class="mini-map-grid">
+              <div class="mm-dot on"></div><div class="mm-dot on"></div><div class="mm-dot on"></div><div class="mm-dot on"></div>
+              <div class="mm-dot"></div><div class="mm-dot"></div><div class="mm-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 4 -->
+    <div class="tab-panel" id="panel4">
+      <div class="fase-grid">
+        <div class="fase-left">
+          <div class="fase-phase-badge">Fase 05</div>
+          <h3 class="fase-title">Interaksi, Diferensiasi & Keterkaitan</h3>
+          <div class="fase-dur">⏱ 15 menit</div>
+          <p class="fase-intro">Fase terdalam ekspedisi: tim melihat bagaimana wilayahnya terhubung dengan dunia luar, apa yang membuatnya unik, dan apa dampaknya jika terjadi gangguan.</p>
+          <div class="konsep-chips">
+            <span class="chip">Interaksi & Interdependensi</span>
+            <span class="chip">Diferensiasi Area</span>
+            <span class="chip">Keterkaitan Keruangan</span>
+          </div>
+        </div>
+        <div class="fase-visual">
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">A</div>
+              <div class="step-body">
+                <div class="step-title">Web Interaksi Antarwilayah</div>
+                <div class="step-desc">Dokumentator menggambar diagram "jaring laba-laba" yang menunjukkan aliran barang, orang, dan informasi antara wilayah mereka dan wilayah sekitarnya. Beri label tiap panah.</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">B</div>
+              <div class="step-body">
+                <div class="step-title">Apa yang Unik dari Wilayah Ini?</div>
+                <div class="step-desc">Analis mendokumentasikan 3 hal yang membedakan wilayah ini dari wilayah kelompok lain: iklim, budaya lokal, komoditas khas, atau sejarah yang membentuk karakter wilayah.</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-dot">C</div>
+              <div class="step-body">
+                <div class="step-title">Simulasi Dampak Berantai</div>
+                <div class="step-desc">Skenario: jika terjadi banjir/kekeringan/gempa di wilayah ini, wilayah mana saja yang terdampak dan bagaimana? Gambar peta keterkaitan keruangannya dengan panah berwarna.</div>
+              </div>
+            </li>
+          </ul>
+          <div class="mini-map">
+            <div class="mini-map-title">Progres ekspedisi</div>
+            <div class="mini-map-grid">
+              <div class="mm-dot on"></div><div class="mm-dot on"></div><div class="mm-dot on"></div>
+              <div class="mm-dot on"></div><div class="mm-dot on"></div>
+              <div class="mm-dot"></div><div class="mm-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 5 -->
+    <div class="tab-panel" id="panel5">
+      <div class="fase-grid">
+        <div class="fase-left">
+          <div class="fase-phase-badge">Fase 06</div>
+          <h3 class="fase-title">Presentasi & Gallery Walk</h3>
+          <div class="fase-dur">⏱ 20 menit</div>
+          <p class="fase-intro">Setiap tim memamerkan laporan ekspedisi mereka. Siswa berkeliling, membandingkan antarwilayah, dan menemukan sendiri bagaimana konsep geografi berbeda manifestasinya di tiap tempat.</p>
+          <div class="konsep-chips"><span style="font-size:0.82rem;color:var(--text-mid)">Semua 10 konsep dipresentasikan dan dibandingkan antarkelompok.</span></div>
+        </div>
+        <div class="fase-visual">
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">A</div>
+              <div class="step-body">
+                <div class="step-title">Susun Poster Ekspedisi</div>
+                <div class="step-desc">Tiap kelompok membuat satu lembar "Laporan Ekspedisi" yang berisi: peta sketsa wilayah, tabel analisis 10 konsep, web keterkaitan, dan kesimpulan. Ditempel di dinding kelas.</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">B</div>
+              <div class="step-body">
+                <div class="step-title">Gallery Walk (5 menit)</div>
+                <div class="step-desc">Semua siswa berkeliling melihat laporan kelompok lain. Setiap pengunjung menempel sticky note berisi satu pertanyaan atau komentar pada laporan yang dikunjungi.</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-dot">C</div>
+              <div class="step-body">
+                <div class="step-title">Klarifikasi & Diskusi Kelas</div>
+                <div class="step-desc">Tiap kelompok merespons 1–2 pertanyaan dari sticky note. Guru memfasilitasi diskusi: apa persamaan dan perbedaan antara wilayah-wilayah yang dianalisis?</div>
+              </div>
+            </li>
+          </ul>
+          <div class="mini-map">
+            <div class="mini-map-title">Progres ekspedisi</div>
+            <div class="mini-map-grid">
+              <div class="mm-dot on"></div><div class="mm-dot on"></div><div class="mm-dot on"></div>
+              <div class="mm-dot on"></div><div class="mm-dot on"></div><div class="mm-dot on"></div>
+              <div class="mm-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL 6 -->
+    <div class="tab-panel" id="panel6">
+      <div class="fase-grid">
+        <div class="fase-left">
+          <div class="fase-phase-badge">Fase 07</div>
+          <h3 class="fase-title">Refleksi & Penilaian Diri</h3>
+          <div class="fase-dur">⏱ 10 menit</div>
+          <p class="fase-intro">Ekspedisi ditutup dengan refleksi individual. Siswa mengevaluasi pemahaman mereka sendiri terhadap 10 konsep, bukan sekadar menjawab soal, melainkan mengenali pertumbuhan berpikir mereka.</p>
+          <div class="konsep-chips"><span style="font-size:0.82rem;color:var(--text-mid)">Semua 10 konsep dievaluasi secara mandiri.</span></div>
+        </div>
+        <div class="fase-visual">
+          <ul class="step-list">
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">A</div>
+              <div class="step-body">
+                <div class="step-title">Checklist 10 Konsep</div>
+                <div class="step-desc">Setiap siswa mengisi checklist mandiri: apakah mereka sudah memahami dan benar-benar <em>menerapkan</em> (bukan hanya menyebutkan) semua 10 konsep geografi dalam ekspedisi tadi?</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-line"></div>
+              <div class="step-dot">B</div>
+              <div class="step-body">
+                <div class="step-title">Exit Ticket</div>
+                <div class="step-desc">Siswa menulis 1 kalimat: <em>"Konsep geografi yang paling mengubah cara pandangku hari ini adalah ___ karena ___."</em> Dikumpulkan sebagai umpan balik guru untuk pelajaran berikutnya.</div>
+              </div>
+            </li>
+            <li class="step-item">
+              <div class="step-dot">C</div>
+              <div class="step-body">
+                <div class="step-title">Penghargaan Tim Ekspedisi</div>
+                <div class="step-desc">Guru memberikan apresiasi berdasarkan kelengkapan analisis, kreativitas peta, dan kualitas presentasi. Umumkan "Ekspedisi Terbaik" untuk memotivasi kegiatan berikutnya.</div>
+              </div>
+            </li>
+          </ul>
+          <div class="mini-map">
+            <div class="mini-map-title">Ekspedisi selesai!</div>
+            <div class="mini-map-grid">
+              <div class="mm-dot on"></div><div class="mm-dot on"></div><div class="mm-dot on"></div>
+              <div class="mm-dot on"></div><div class="mm-dot on"></div><div class="mm-dot on"></div><div class="mm-dot on"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ TIMELINE ═══ -->
+<section class="timeline-section">
+  <div class="container">
+    <div class="section-eyebrow">Alur Waktu</div>
+    <h2 class="section-title">85 Menit, Satu Petualangan</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">0–10 mnt</div>
+        <div class="tl-name">Briefing Misi</div>
+        <div class="tl-sub">Pembukaan, pembentukan tim, distribusi paket data</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">10–25 mnt</div>
+        <div class="tl-name">Lokasi & Jarak</div>
+        <div class="tl-sub">Pemetaan, pengukuran, analisis keterjangkauan</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">25–40 mnt</div>
+        <div class="tl-name">Pola & Morfologi</div>
+        <div class="tl-sub">Sketsa wilayah, profil topografi, analisis hubungan</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">40–55 mnt</div>
+        <div class="tl-name">Nilai & Aglomerasi</div>
+        <div class="tl-sub">Peta potensi, identifikasi zona pengelompokan</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">55–70 mnt</div>
+        <div class="tl-name">Interaksi & Diferensiasi</div>
+        <div class="tl-sub">Web keterkaitan, keunikan wilayah, simulasi dampak</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">70–80 mnt</div>
+        <div class="tl-name">Gallery Walk</div>
+        <div class="tl-sub">Presentasi poster, sticky note, diskusi kelas</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">80–85 mnt</div>
+        <div class="tl-name">Refleksi</div>
+        <div class="tl-sub">Checklist mandiri, exit ticket, penghargaan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 10 KONSEP MAP ═══ -->
+<section class="konsep-section" id="konsep">
+  <div class="container">
+    <div class="section-eyebrow">Pemetaan Konsep</div>
+    <h2 class="section-title">10 Konsep Geografi dalam Satu Ekspedisi</h2>
+    <div class="divider"></div>
+    <p class="section-desc">Setiap konsep muncul secara kontekstual dalam kegiatan—bukan sebagai bab yang dihafal, melainkan sebagai alat berpikir yang digunakan untuk memahami wilayah nyata.</p>
+
+    <div class="konsep-grid">
+      <div class="konsep-card">
+        <div class="konsep-num">01</div>
+        <div class="konsep-name">Lokasi</div>
+        <div class="konsep-en">Location</div>
+        <div class="konsep-desc">Siswa menentukan letak absolut (koordinat) dan relatif wilayah mereka terhadap wilayah lain yang dikenal.</div>
+        <span class="konsep-fase">Fase 02</span>
+      </div>
+      <div class="konsep-card">
+        <div class="konsep-num">02</div>
+        <div class="konsep-name">Jarak</div>
+        <div class="konsep-en">Distance</div>
+        <div class="konsep-desc">Mengukur dan membandingkan jarak Euclidean vs jarak tempuh ke berbagai fasilitas vital menggunakan skala peta.</div>
+        <span class="konsep-fase">Fase 02</span>
+      </div>
+      <div class="konsep-card">
+        <div class="konsep-num">03</div>
+        <div class="konsep-name">Keterjangkauan</div>
+        <div class="konsep-en">Accessibility</div>
+        <div class="konsep-desc">Mengevaluasi hambatan fisik dan sosial yang memengaruhi kemudahan akses dari dan ke wilayah.</div>
+        <span class="konsep-fase">Fase 02</span>
+      </div>
+      <div class="konsep-card">
+        <div class="konsep-num">04</div>
+        <div class="konsep-name">Pola</div>
+        <div class="konsep-en">Pattern</div>
+        <div class="konsep-desc">Mengidentifikasi dan menggambar pola spasial permukiman: linier, memusat, tersebar, atau acak.</div>
+        <span class="konsep-fase">Fase 03</span>
+      </div>
+      <div class="konsep-card">
+        <div class="konsep-num">05</div>
+        <div class="konsep-name">Morfologi</div>
+        <div class="konsep-en">Morphology</div>
+        <div class="konsep-desc">Mendeskripsikan dan menggambar profil bentang alam dari peta kontur: dataran, perbukitan, pegunungan.</div>
+        <span class="konsep-fase">Fase 03</span>
+      </div>
+      <div class="konsep-card">
+        <div class="konsep-num">06</div>
+        <div class="konsep-name">Nilai Kegunaan</div>
+        <div class="konsep-en">Utility Value</div>
+        <div class="konsep-desc">Memetakan potensi sumber daya wilayah dan menilai nilai kegunaannya dari berbagai perspektif pemangku kepentingan.</div>
+        <span class="konsep-fase">Fase 04</span>
+      </div>
+      <div class="konsep-card">
+        <div class="konsep-num">07</div>
+        <div class="konsep-name">Aglomerasi</div>
+        <div class="konsep-en">Agglomeration</div>
+        <div class="konsep-desc">Mengidentifikasi zona pengelompokan aktivitas ekonomi dan menganalisis faktor yang mendorongnya.</div>
+        <span class="konsep-fase">Fase 04</span>
+      </div>
+      <div class="konsep-card">
+        <div class="konsep-num">08</div>
+        <div class="konsep-name">Interaksi</div>
+        <div class="konsep-en">Interaction</div>
+        <div class="konsep-desc">Membuat diagram web aliran barang, orang, modal, dan informasi antara wilayah dan sekitarnya.</div>
+        <span class="konsep-fase">Fase 05</span>
+      </div>
+      <div class="konsep-card">
+        <div class="konsep-num">09</div>
+        <div class="konsep-name">Diferensiasi Area</div>
+        <div class="konsep-en">Area Differentiation</div>
+        <div class="konsep-desc">Menemukan dan mendokumentasikan keunikan wilayah yang membedakannya dari wilayah-wilayah lain.</div>
+        <span class="konsep-fase">Fase 05</span>
+      </div>
+      <div class="konsep-card">
+        <div class="konsep-num">10</div>
+        <div class="konsep-name">Keterkaitan Keruangan</div>
+        <div class="konsep-en">Spatial Interaction</div>
+        <div class="konsep-desc">Memetakan dampak berantai antarwilayah melalui simulasi skenario bencana atau perubahan ekonomi.</div>
+        <span class="konsep-fase">Fase 05</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TIPS ═══ -->
+<section class="tips-section">
+  <div class="container">
+    <div class="section-eyebrow">Panduan Guru</div>
+    <h2 class="section-title">Kunci Keberhasilan Ekspedisi</h2>
+    <div class="divider"></div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <span class="tip-icon">📦</span>
+        <div class="tip-title">Siapkan Paket Data yang Kaya</div>
+        <div class="tip-desc">Semakin lengkap paket data (peta topografi, foto udara, data kependudukan, kartu fakta), semakin dalam analisis yang bisa dilakukan siswa. Gunakan data wilayah nyata sekitar sekolah untuk relevansi maksimal.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🎭</span>
+        <div class="tip-title">Bangun Atmosfer Petualangan</div>
+        <div class="tip-desc">Gunakan bahasa skenario sepanjang kegiatan ("tim ekspedisi", "misi", "laporan lapangan"). Siswa yang masuk ke dalam peran akan berpikir lebih mendalam dan kreatif daripada siswa yang sekadar mengerjakan tugas.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">⏱️</span>
+        <div class="tip-title">Jadikan Timer Alat Motivasi</div>
+        <div class="tip-desc">Tampilkan timer hitung mundur untuk tiap fase. Keterbatasan waktu mendorong pengambilan keputusan cepat yang merupakan keterampilan geografi terapan. Siswa belajar memprioritaskan informasi.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🗺️</span>
+        <div class="tip-title">Variasikan Wilayah Antarkelompok</div>
+        <div class="tip-desc">Beri setiap kelompok wilayah yang berbeda karakternya: ada yang pesisir, pegunungan, perkotaan, dan pedesaan. Perbedaan ini akan menghasilkan diskusi gallery walk yang jauh lebih kaya dan kontrastif.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">📝</span>
+        <div class="tip-title">LKS Terstruktur tapi Fleksibel</div>
+        <div class="tip-desc">Sediakan lembar kerja yang memandu setiap langkah, namun beri ruang kolom "temuan lain" agar siswa yang kritis bisa mencatat observasi di luar panduan. Kreativitas tidak boleh dipasung oleh format.</div>
+      </div>
+      <div class="tip-card">
+        <span class="tip-icon">🌐</span>
+        <div class="tip-title">Integrasikan Google Earth / Maps</div>
+        <div class="tip-desc">Jika tersedia perangkat, biarkan siswa memverifikasi analisis peta kertas mereka dengan citra satelit Google Earth. Perbandingan peta kertas vs digital sendiri mengajarkan literasi spasial yang berharga.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-compass">Ekspedisi Geografi</div>
+  <div class="footer-sub">10 Konsep · 7 Fase · 85 Menit · Project-Based Learning</div>
+  <div class="footer-line"></div>
+  <div class="footer-note">Dirancang untuk pembelajaran geografi SMA/MA yang kontekstual dan bermakna</div>
+</footer>
+
+<script>
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === idx);
+    b.setAttribute('aria-selected', i === idx);
+  });
+  document.querySelectorAll('.tab-panel').forEach((p, i) => {
+    p.classList.toggle('active', i === idx);
+  });
+}
+</script>
+</body>
+</html>
